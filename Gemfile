@@ -51,7 +51,8 @@ gem 'domain_name'
 # gem 'capistrano-rails', group: :development
 
 gem 'active_storage_validations'
-gem "image_processing", "~> 1.2"
+gem "image_processing"
+gem 'mini_magick'
 
 gem 'responders'
 gem 'sanitize'
