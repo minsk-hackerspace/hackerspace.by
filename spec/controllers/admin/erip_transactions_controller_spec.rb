@@ -20,6 +20,7 @@ require 'rails_helper'
 
 RSpec.describe Admin::EripTransactionsController, type: :controller do
   let(:user) { FactoryBot.create(:admin_user) }
+  let(:member) { create(:user) }
 
   before do
     sign_in user
@@ -455,7 +456,7 @@ RSpec.describe Admin::EripTransactionsController, type: :controller do
                     end_date: DateTime.parse('2016-12-07T14:40:12.010Z').to_date - 4.weeks,
                     payment_type: 'membership',
                     payment_form: 'cash',
-                    user_id: 2)
+                    user_id: member.id)
       expect(p.errors).to be_empty
       
       expect {
@@ -487,7 +488,7 @@ RSpec.describe Admin::EripTransactionsController, type: :controller do
                     end_date: DateTime.parse('2016-12-07T14:40:12.010Z').to_date - 1.weeks,
                     payment_type: 'membership',
                     payment_form: 'cash',
-                    user_id: 2)
+                    user_id: member.id)
       expect(p.errors).to be_empty
 
       expect {
